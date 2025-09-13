@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About us{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== Services Section ===== */
+.services-section {
+    padding: 60px 20px;
+    background: #fff7f2;
+    text-align: center;
+}
+
+.services-section h1 {
+    font-size: 36px;
+    color: #ff6347;
+    margin-bottom: 20px;
+    animation: slideDown 1s ease-in-out;
+}
+
+.services-section p {
+    font-size: 18px;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+/* Individual service cards */
+.service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 280px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    color: #ff6347;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Testimonials Section */
+.testimonials {
+    background: #ffe5d9;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.testimonials h2 {
+    color: #ff6347;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.testimonial-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.testimonial {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 260px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.testimonial:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.testimonial p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.testimonial h4 {
+    color: #ff6347;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    .service-cards, .testimonial-cards { flex-direction: column; align-items: center; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Services Section -->
+<section class="services-section">
+    <h1>Our Facilities</h1>
+    <p>At Hamid's FOOD.com, we provide freshly prepared meals delivered to your doorstep. Our goal is to bring you delicious, high-quality food with exceptional service.</p>
+    
+    <div class="service-cards">
+        <div class="card">
+            <h3>Home Delivery</h3>
+            <p>Fast and reliable delivery right to your home, keeping your food hot and fresh.</p>
+        </div>
+        <div class="card">
+            <h3>Catering Services</h3>
+            <p>Perfect for parties and events. We cater to both small and large gatherings.</p>
+        </div>
+        <div class="card">
+            <h3>Online Orders</h3>
+            <p>Easy-to-use online ordering system. Choose your meal and get it delivered quickly.</p>
+        </div>
+        <div class="card">
+            <h3>Special Discounts</h3>
+            <p>Regular promotions and discounts for our loyal customers. Delicious food made affordable!</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-cards">
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?crop=faces&fit=crop&w=60&h=60" alt="Customer 1">
+            <p>"The food was amazing! Fast delivery and everything was still hot. Highly recommend!"</p>
+            <h4>Ali Khan</h4>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?crop=faces&fit=crop&w=60&h=60" alt="Customer 2">
+            <p>"Great variety and fresh ingredients. Every order has been perfect. Love this service!"</p>
+            <h4>Sara Ahmed</h4>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=faces&fit=crop&w=60&h=60" alt="Customer 3">
+            <p>"Affordable, fast, and delicious. This is my go-to place for meals when busy!"</p>
+            <h4>Hassan Raza</h4>
+        </div>
+    </div>
+</section>
+{% endblock %}

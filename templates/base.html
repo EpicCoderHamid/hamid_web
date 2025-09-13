@@ -1,0 +1,88 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hamid's FOOD.com{% endblock %}</title>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #ff653eff, #facdabff);
+            color: white;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .logo { font-size: 28px; font-weight: bold; cursor: pointer; transition: transform 0.3s; }
+        .logo:hover { transform: scale(1.1); }
+
+        .nav-links { list-style: none; display: flex; margin:0; padding:0; }
+        .nav-links li { margin:0 15px; }
+        .nav-links a { font-weight:bold; position:relative; transition: color 0.3s; }
+        .nav-links a::after { content:''; position:absolute; width:0; height:2px; background:white; left:0; bottom:-5px; transition:0.3s; }
+        .nav-links a:hover::after { width:100%; }
+        .nav-links a:hover { color:#fffacd; }
+
+        /* Search Bar */
+        .search-container { display:flex; align-items:center; }
+        .search-container input[type="text"] { padding:6px 10px; border:none; border-radius:5px 0 0 5px; outline:none; font-size:16px; transition: all 0.3s; }
+        .search-container input[type="text"]:focus { box-shadow:0 0 5px rgba(255, 157, 139, 0.7); }
+        .search-container button { padding:7px 15px; border:none; background-color:#ff653eff; color:white; border-radius:0 5px 5px 0; cursor:pointer; font-weight:bold; transition: background-color 0.3s, transform 0.3s; }
+        .search-container button:hover { background-color:#ff4500; transform: scale(1.13); }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .navbar { flex-direction: column; align-items:flex-start; }
+            .nav-links { flex-direction: column; width:100%; }
+            .nav-links li { margin:10px 0; }
+            .search-container { margin-top:10px; width:100%; }
+            .search-container input[type="text"] { width:70%; }
+            .search-container button { width:25%; }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Hamid's Food</div>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <button>Search</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

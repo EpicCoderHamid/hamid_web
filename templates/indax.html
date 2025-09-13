@@ -1,0 +1,531 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== Home Page Styles ===== */
+.home-slider {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    height: 500px;
+    margin-bottom: 50px;
+    border-radius: 1px;
+}
+
+/* Slides */
+.slide {
+    display: none;
+    width: 100%;
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 1px;
+    animation: fade 1.5s ease-in-out;
+}
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* Slide captions */
+.slide-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    color: white;
+    background-color: rgba(0,0,0,0.5);
+    padding: 20px 30px;
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    animation: slideUp 1.5s ease-in-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation dots */
+.dots {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.dot {
+    height: 15px;
+    width: 15px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.active-dot {
+    background-color: #ff6347;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .home-slider { height: 300px; }
+    .slide-caption { font-size: 20px; bottom: 20px; left: 20px; padding: 15px 20px; }
+}
+.categories {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff7f2;
+}
+.categories h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #ff6347;
+    font-weight: bold;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.category-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.category-card h3 {
+    padding: 15px;
+    font-size: 22px;
+    color: #333;
+}
+
+/* ===== Special Offers ===== */
+.special-offer {
+    background: linear-gradient(to right, #ff6347, #ff4500);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 60px;
+    margin-left: 220px;
+    margin-right: 220px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.special-offer h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+.special-offer p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+.special-offer a {
+    background: white;
+    color: #ff4500;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+}
+.special-offer a:hover {
+    background: #ffe5dc;
+    transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+.categories {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff7f2;
+}
+.categories h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #ff6347;
+    font-weight: bold;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.category-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.category-card h3 {
+    padding: 15px;
+    font-size: 22px;
+    color: #333;
+}
+
+/* ===== Special Offers ===== */
+.special-offer {
+    background: linear-gradient(to right, #ff6347, #ff4500);
+    color: white;
+    padding: 5vw 4vw; /* flexible padding */
+    text-align: center;
+    margin-top: 5vh;  /* margin relative to screen */
+    border-radius: 10px; /* fixed typo */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.special-offer h2 {
+    font-size: 5vw;   /* scales with screen width */
+    margin-bottom: 2vh;
+    animation: pulse 2s infinite;
+}
+
+.special-offer p {
+    font-size: 2.5vw; /* flexible text size */
+    margin-bottom: 3vh;
+}
+
+.special-offer a {
+    background: white;
+    color: #d27d5eff;
+    padding: 1em 2em; /* relative padding */
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+    display: inline-block;
+}
+
+.special-offer a:hover {
+    background: #ffe5dc;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 📱 Mobile screens */
+@media (max-width: 480px) {
+    .special-offer h2 {
+        font-size: 24px;
+    }
+    .special-offer p {
+        font-size: 14px;
+    }
+}
+
+
+/* ===== Customer Reviews ===== */
+.reviews {
+    padding: 60px 20px;
+    background: #f9f9f9;
+    text-align: center;
+}
+.reviews h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #ff6347;
+}
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+.review-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.review-card:hover {
+    transform: translateY(-6px);
+}
+.review-card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+.review-card h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+.stars {
+    color: #ffcc00;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* ===== Gallery / Popular Dishes ===== */
+.gallery {
+    padding: 60px 20px;
+    background: #fff7f2;
+    text-align: center;
+}
+.gallery h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #ff6347;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+}
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+footer {
+    background: #222;
+    color: #ddd;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+footer .footer-links {
+    margin-bottom: 20px;
+}
+footer .footer-links a {
+    color: #ddd;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+footer .footer-links a:hover {
+    color: #ff6347;
+}
+footer .social-icons {
+    margin-top: 15px;
+}
+footer .social-icons a {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 22px;
+    color: #ddd;
+    transition: color 0.3s, transform 0.3s;
+}
+footer .social-icons a:hover {
+    color: #ff6347;
+    transform: scale(1.2);
+}
+footer p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="home-slider">
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80');">
+        <div class="slide-caption">Delicious Meals Delivered Fast</div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bHVuY2h8ZW58MHx8MHx8fDA%3D');">
+        <div class="slide-caption">Fresh Ingredients, Every Time</div>
+    </div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1619096252214-ef06c45683e3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNhbmR3aWNofGVufDB8fDB8fHww');">
+        <div class="slide-caption">Order Your Favorite Food Now!</div>
+    </div>
+</div>
+
+<div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+<section class="categories">
+    <h2>🍴 Featured Categories</h2>
+    <div class="category-grid">
+        <div class="category-card">
+            <a href="#">
+                <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80" alt="Pizza">
+                <h3>Pizza 🍕</h3>
+            </a>
+        </div>
+        <div class="category-card">
+            <a href="#">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="Burgers">
+                <h3>Burgers 🍔</h3>
+            </a>
+        </div>
+        <div class="category-card">
+            <a href="#">
+                <img src="{% static '11.avif' %}" alt="Desserts">
+
+                <h3>Desserts 🍨</h3>
+            </a>
+        </div>
+        <div class="category-card">
+            <a href="#">
+                <img src="{% static '10.avif' %}" alt="Drinks">
+
+                <h3>Drinks 🥤</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery"> 
+    <h2>🍽️ Popular Dishes</h2>
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="{% static '4.avif' %}" alt="Dish">
+            <div class="gallery-text">
+                <h2>Fast Food</h2>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="{% static '5.avif' %}" alt="Dish">
+            <div class="gallery-text">
+                <h2>Arabian</h2>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="{% static '9.avif' %}" alt="Dish">
+            <div class="gallery-text">
+                <h2>Sea Food</h2>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="{% static '7.avif' %}" alt="Dish">
+            <div class="gallery-text">
+                <h2>Chinese Food</h2>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Customer Reviews -->
+<section class="reviews">
+    <h2>⭐ Customer Reviews ⭐</h2>
+    <div class="review-grid">
+        <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+            <h3>Sarah L.</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“The pizza was absolutely delicious! Fresh ingredients and quick delivery. Highly recommend!”</p>
+        </div>
+        <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/men/35.jpg" alt="User">
+            <h3>James K.</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Best burgers in town 🍔🔥. Juicy, flavorful, and the deals are amazing!”</p>
+        </div>
+        <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User">
+            <h3>Emily R.</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“I love their desserts! 😍 Perfectly sweet and always fresh. A must-try.”</p>
+        </div>
+    </div>
+</section>
+<!-- Special Offer -->
+<section class="special-offer">
+    <h2>🔥 Special Offer: 20% Off Your First Order!</h2>
+    <p>Don’t miss out on our limited-time deal. Order now and enjoy fresh, delicious food at a discount.</p>
+    <a href="/contact">Order Now</a>
+</section>
+<footer>
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/contact">Contact</a>
+    </div>
+
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <p>© 2025 Hamid's FOOD.com | All Rights Reserved</p>
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let slideIndex = 0;
+let slides = document.getElementsByClassName("slide");
+let dots = document.getElementsByClassName("dot");
+
+function showSlides() {
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active-dot", "");
+    }
+    slides[slideIndex-1].style.display = "block";
+    dots[slideIndex-1].className += " active-dot";
+    setTimeout(showSlides, 4000); // Change slide every 4 seconds
+}
+
+// Manual control
+function currentSlide(n) {
+    slideIndex = n-1;
+    showSlides();
+}
+
+// Initialize
+showSlides();
+</script>
+{% endblock %}
